@@ -1,128 +1,155 @@
 <div align="center">
 
-[🏠 Home](../README.md) · [← 🛠️ Jailbreak Guides](03-JAILBREAK-GUIDES.md) · [Next: ✨ No-Jailbreak Customization →](05-NO-JAILBREAK-CUSTOMIZATION.md) · [📖 Glossary](../GLOSSARY.md)
+[Home](../README.md) · [← 03 Jailbreak Guides](03-JAILBREAK-GUIDES.md) · **04 Sideloading A–Z** · [05 No-JB Customization →](05-NO-JAILBREAK-CUSTOMIZATION.md) · [Glossary](../GLOSSARY.md)
 
 </div>
 
-# 📦 Chapter 04 — Sideloading A–Z (Legacy History → Modern 2026 Stack)
+# Chapter 04 — Sideloading A–Z (Code Signing Mechanics, Legacy History & Modern 2026 Stack)
 
-Everything about installing `.ipa` apps outside the Apple App Store — from **Cydia Impactor** in the 2016 Yalu era to the **2026 zero-PC SideStore + LiveContainer + StikDebug** and **TrollStore 2** setups.
+Everything about installing `.ipa` applications outside the official App Store — from **how Apple's code-signing stack actually works**, through **Cydia Impactor** and the classic 2016–2021 legacy era, to the **2026 zero-PC SideStore + LiveContainer + LocalDevVPN + StikDebug** and **TrollStore 2** power-user workflows.
 
 ---
 
-## 🧭 Sideloading Methods at a Glance (2026)
+## How Apple Code Signing Works Under the Hood
 
-| Method | Jailbreak Needed? | App Limit | Expiration | PC Needed to Refresh? | Cost | Best For |
+Every executable Mach-O binary on stock iOS must carry a valid cryptographic signature (`LC_CODE_SIGNATURE`) verified by `AMFI` (Apple Mobile File Integrity) and `CoreTrust`. Understanding the 4 signing tiers explains *every* sideloading tool:
+
+| Signing Tier | Who Issues It | Max Active Apps | App IDs / 7 Days | Expiration | Entitlements | Cost |
 |---|---|---|---|---|---|---|
-| **[TrollStore 2](https://github.com/opa334/TrollStore)** | ❌ No (`14.0–16.6.1`, `16.7 RC`, `17.0`) | ♾️ Unlimited | ♾️ **Never** | ❌ Never | Free | Anyone on a supported CoreTrust firmware (gold standard!) |
-| **[SideStore](https://github.com/SideStore/SideStore) + [LiveContainer](https://github.com/LiveContainer/LiveContainer)** | ❌ No (All modern iOS) | ♾️ Unlimited (via LiveContainer) | 7 days (1-tap on-device refresh) | ❌ No (after 1-time pairing) | Free | **Best free 2026 setup** on iOS 17.0.1–26+ |
-| **[AltStore Classic](https://altstore.io/)** | ❌ No | 3 apps (incl. AltStore) | 7 days (auto over Wi-Fi) | ✅ Yes (`AltServer` running) | Free | Users always near their Mac/PC |
-| **[AltStore PAL](https://altstore.io/)** | ❌ No (EU only, iOS 17.4+) | ♾️ Unlimited (notarized) | ♾️ Never | ❌ No | Free | EU users wanting Apple-notarized alt marketplaces |
-| **[Sideloadly](https://sideloadly.io/)** | ❌ No | 3 apps (free) / Unlimited (paid) | 7 days (Wi-Fi auto-refresh) | ✅ Yes | Free | Quick 1-click IPA signing + `.dylib` tweak injection from PC/Mac |
-| **[Feather](https://github.com/claration/feather)** | ❌ No | ♾️ Unlimited | 1 year (paid Apple Dev / P12 cert) | ❌ No | Free app (+ cert cost) | Cleanest open-source on-device signer with a `.p12` developer cert |
-| **[ESign / Scarlet](https://usescarlet.com/)** | ❌ No | ♾️ Unlimited | Until cert revoked (or 1 yr paid) | ❌ No | Free (enterprise) / Paid cert | Enterprise/DNS workarounds *(read privacy & revoke warnings below!)* |
-| **Apple Developer Account** | ❌ No | ♾️ Unlimited (100 devices) | 365 days | Only when signing via PC (or use Feather/SideStore) | \$99/year | Power users wanting official zero-revoke 1-year signing |
+| **Free Apple ID** | Any standard Apple Account | **3 apps** *(incl. SideStore/AltStore)* | **10 App IDs** *(rolling 7-day window; app extensions count!)* | **7 days** | Basic (no Push, CarPlay, HealthKit, or iCloud containers) | Free |
+| **Paid Apple Developer** | Official Apple Developer Program | **Unlimited** (up to 100 devices) | Unlimited | **365 days** | Full (Push Notifications, iCloud, CarPlay, VPN, etc.) | \$99 / year |
+| **Enterprise / Shared P12 Cert** | Third-party UDID signers or leaked Enterprise certs | Unlimited | Unlimited | Until Apple **revokes** the cert (days → 1 year) | Varies (often includes Push/Notifications) | Free (revoked fast) or \$7–\$20/yr |
+| **CoreTrust Exploit (`TrollStore 2`)** | Forged root signature exploiting CoreTrust (`14.0–16.6.1`, `16.7 RC`, `17.0`) | **Unlimited** | **No limit** | **Never expires** | **Arbitrary** (`no-sandbox`, root helpers, native JIT!) | Free |
+| **EU AltStore PAL** | Apple Notarization (EU DMA, `iOS 17.4+`) | Unlimited | No limit | **Never expires** | Standard App Store-notarized entitlements | Free |
+
+> [!TIP]
+> **Why Did I Hit "10 App IDs" With Only 2 Apps?** Widgets, Share Extensions, Watch companions, and Notification extensions bundled inside an `.ipa` each register their **own** App ID! Tools like SideStore, AltStore, and Sideloadly offer **"Remove App Extensions"** when installing an IPA so each app uses only **1 App ID**.
 
 ---
 
-## 📜 Legacy & Historical Sideloading Tools (2015–2021)
+## Sideloading Methods Comparison (2026)
 
-Before AltStore and SideStore existed, every semi-untethered jailbreaker lived through these iconic tools:
+| Tool / Stack | Jailbreak? | App Cap | Expiry | PC Refresh? | On-Device Tweak Injection? | Best For |
+|---|---|---|---|---|---|---|
+| **[TrollStore 2](https://github.com/opa334/TrollStore)** | No (`14.0–16.6.1`, `16.7 RC`, `17.0`) | Unlimited | **Never** | Never | Yes (**TrollFools**) | Gold standard if on a CoreTrust iOS |
+| **[SideStore](https://github.com/SideStore/SideStore) + [LiveContainer](https://github.com/LiveContainer/LiveContainer)** | No (All iOS) | **Unlimited** (inside LiveContainer) | 7 days (1-tap on-device) | **No** (after 1-time pairing) | Yes (built into LiveContainer) | **Best free 2026 setup** on iOS `17.0.1–26+` |
+| **[AltStore Classic](https://altstore.io/)** | No | 3 apps | 7 days (auto over Wi-Fi) | Yes (`AltServer` running) | No | Users always near their Mac/Windows PC |
+| **[Sideloadly](https://sideloadly.io/)** | No | 3 (free) / Unlimited (paid) | 7 days (Wi-Fi auto-refresh) | Yes | Yes (`.dylib`/`.deb` built-in) | Quick desktop IPA signing & patching |
+| **[Feather](https://github.com/claration/feather)** | No | Unlimited | 1 year (`.p12` cert) | **No** | Yes (**ElleKit** `.dylib`/`.deb`) | Cleanest open-source signer for paid `.p12` certs |
+| **[KSign](https://github.com/Nyasami/Ksign)** / **ESign** / **Scarlet** | No | Unlimited | Until cert revoked (or 1 yr paid) | **No** | Yes | Alternative on-device signers *(prefer open-source Feather/KSign over closed-source ESign)* |
+
+---
+
+## Legacy & Historical Sideloading Tools (2015–2021)
+
+Every veteran from the `Pangu 9.3.3`, `Yalu102`, `Electra`, and `unc0ver` years remembers these milestones:
 
 ### 1. Cydia Impactor (Jay Freeman / saurik)
-- **Era:** 2016–2019 · **Legacy Archive:** [cydiaimpactor.com](https://www.cydiaimpactor.com/)
-- **Historical Role:** The universal Windows/macOS/Linux drag-and-drop IPA signer used to install `Pangu 9.3.3`, `Yalu`, `Electra`, `unc0ver`, and `Chimera`.
-- **Why It Broke for Free Apple IDs (November 2019):** Apple updated its server-side Xcode provisioning API to require modern Xcode-style authentication payloads and app-specific signing changes. Because Cydia Impactor was closed-source and no longer updated for free accounts, free Apple IDs permanently began throwing `file: provision.cpp; line: 81` (`Xcode 7.3 or higher is required`). It still technically worked with paid \$99 developer accounts for a time, and its demise directly sparked the creation of **AltStore** and **Sideloadly**.
+- **Era:** 2016–2019 · **Legacy Home:** [cydiaimpactor.com](https://www.cydiaimpactor.com/)
+- **What It Was:** The universal cross-platform drag-and-drop desktop utility used by millions to sign semi-untethered jailbreak IPAs (`Yalu`, `Electra`, `unc0ver`, `Chimera`) and tweaked apps.
+- **Exact Reason It Broke (November 2019):** Apple overhauled its server-side Xcode Developer Portal provisioning API, deprecating the legacy auth endpoint Cydia Impactor relied upon. Free Apple IDs began permanently failing with:
+  ```text
+  file: provision.cpp; line: 81; what:
+  ios/addAppId = 9313
+  The 'Network Extensions' feature is only available... / Xcode 7.3 or higher is required
+  ```
+  Because Cydia Impactor was closed-source and saurik had stepped back from daily jailbreak maintenance, free-account support never returned — directly inspiring **AltStore**, **Sideloadly**, and **Anisette-based** open-source signers.
 
 ### 2. Xcode + iOS App Signer (macOS)
-- **Official Repo:** [DanTheMan827/ios-app-signer](https://github.com/DanTheMan827/ios-app-signer) (still actively updated through 2026!)
-- **How It Worked:** Create a dummy iOS project in Xcode to generate a free 7-day provisioning profile, resign any `.ipa` with `iOS App Signer`, and deploy via Xcode's `Devices and Simulators` window. Still a reliable macOS fallback today.
+- **Official Repo:** [DanTheMan827/ios-app-signer](https://github.com/DanTheMan827/ios-app-signer) *(still maintained through 2026!)*
+- Create an empty iOS project in Xcode to mint a valid free 7-day provisioning profile, resign any `.ipa` with **iOS App Signer**, and install via Xcode's `Window → Devices and Simulators`. Still the cleanest native macOS fallback.
 
-### 3. AltDeploy & Nullximpactor
-- **AltDeploy** ([pixelomer/AltDeploy](https://github.com/pixelomer/AltDeploy), archived 2020) — Lightweight macOS GUI wrapper around AltServer's signing logic during the post-Impactor gap.
-- **Nullximpactor** — Early cross-platform Linux/macOS/Windows community replacement using AltStore's Anisette protocol before Sideloadly and SideStore matured.
+### 3. AltDeploy, Nullximpactor, Super Impactor & Rickpactor
+- **[AltDeploy](https://github.com/pixelomer/AltDeploy)** *(archived 2020)* — macOS GUI bridge during the 2019–2020 post-Impactor gap.
+- **Nullximpactor** — Early cross-platform Linux/macOS/Windows Anisette signer before Sideloadly and SideStore matured.
+- **Super Impactor & Rickpactor / AppDB** — Early Windows/cloud signing utilities popular in the iOS 10–13 era.
 
-### 4. ReProvision & ReProvision Reborn (Jailbroken On-Device Auto-Signer)
-- **Original:** [Matchstic/ReProvision](https://github.com/Matchstic/ReProvision) (archived)
-- **Maintained Successor:** [sohsatoh/ReProvision-Reborn](https://github.com/sohsatoh/ReProvision-Reborn)
-- **Historical Role:** Automatically re-signed `unc0ver` / `Taurine` directly on-device in the background before the 7-day timer expired — essential on iOS 11–14 before TrollStore made permanent signing possible.
+### 4. Jailbroken On-Device Auto-Signers (`Ext3nder`, `ReProvision`, `AltDaemon`, `AppSync Unified`)
+- **Ext3nder Installer** (Julioverne) → **[ReProvision](https://github.com/Matchstic/ReProvision)** (Matchstic, archived) → **[ReProvision Reborn](https://github.com/sohsatoh/ReProvision-Reborn)** (still updated through 2026!) — Automatically re-signed `unc0ver` / `Taurine` in the background on jailbroken iOS 9–14 devices before the 7-day certificate expired.
+- **AltDaemon** — Allowed AltStore on jailbroken devices to refresh without a computer.
+- **AppSync Unified** (Karen / AngelXWind) — Patched `installd` on jailbroken devices (`iOS 5–14`) to allow unsigned/fakesigned IPAs to install and run while jailbroken (crucial on legacy devices today!).
+- **Classic Signing Services (2016–2020):** `TweakBox`, `Ignition`, `AppValley`, `Panda Helper`, `BuildStore` — relied on shared enterprise certs that Apple eventually cracked down on aggressively.
 
 ---
 
-## 🚀 Modern 2026 Sideloading Stack
+## Modern 2026 Sideloading Deep Dives
 
 ### 1. TrollStore 2 (Permanent CoreTrust Sideloading)
 - **Official Repo:** [opa334/TrollStore](https://github.com/opa334/TrollStore)
-- **Supported Versions:** `iOS 14.0 beta 2 – 16.6.1`, `16.7 RC (20H18)`, and `17.0`
-- **Why It's Unmatched:**
-  - Apps **never expire** (no 7-day limit, no revokes, no 3-app limit).
-  - Supports arbitrary entitlements (`no-sandbox`, root helpers, JIT without a debugger, custom URL schemes).
-  - Installers:
-    - `iOS 14.0 – 16.6.1` → **[TrollInstallerX](https://github.com/alfiecg24/TrollInstallerX)**
-    - `iOS 16.7 RC / 17.0` → **[TrollRestore](https://github.com/JJTech0130/TrollRestore)** (uses SparseRestore to replace a system app like Tips with TrollStore Persistence Helper) or **[misaka26](https://github.com/straight-tamago/misaka26)**
-  - **Already Jailbroken on `iOS 16.7.x / 17.0.1–26.0.1`?** Install **TrollStore Lite** via Sileo (Havoc repo) for permanent IPA installs while in the jailbroken state!
+- **How Persistence Helper Works:** CoreTrust-signed apps can temporarily stop opening after an icon cache reload (e.g., iOS rebuild). Installing the **Persistence Helper** into a removable stock Apple app (like **Tips**) lets you open Tips → tap **Refresh App Registrations** anytime to restore every TrollStore app instantly.
+- **Installers:**
+  - `iOS 14.0 – 16.6.1` → **[TrollInstallerX](https://github.com/alfiecg24/TrollInstallerX)** (fastest, one-tap on-device installer)
+  - `iOS 16.7 RC (20H18)` & `17.0` → **[TrollRestore](https://github.com/JJTech0130/TrollRestore)** (PC SparseRestore utility that injects Persistence Helper into Tips) or **[misaka26](https://github.com/straight-tamago/misaka26)**
+  - **Jailbroken on `16.7.x / 17.0.1–26.0.1`?** Install **TrollStore Lite** from Havoc in Sileo for permanent IPA installs while jailbroken.
 
 ---
 
-### 2. SideStore + LiveContainer + LocalDevVPN (Best Free 2026 Jailed Setup)
+### 2. SideStore + LiveContainer + LocalDevVPN + iLoader (Best Free 2026 Jailed Stack)
 
-This combination completely defeats Apple's **7-day PC-tethered refresh** AND **3-app free Apple ID limit** on modern iOS (including **iOS 18 and iOS 26**):
+This stack solves **all three** pain points of free Apple ID sideloading on **iOS 17–26**: no PC needed after setup, unlimited apps inside 1 slot, and full on-device JIT!
 
-- **SideStore** ([SideStore/SideStore](https://github.com/SideStore/SideStore) · [docs.sidestore.io](https://docs.sidestore.io/)) — Fork of AltStore that refreshes apps directly on your iPhone over Wi-Fi using an on-device loopback VPN + pairing file (no PC needed after initial setup!).
-- **LiveContainer** ([LiveContainer/LiveContainer](https://github.com/LiveContainer/LiveContainer) · [Docs](https://livecontainer.github.io/)) — Runs unlimited `.ipa` apps inside a **single** signed app slot! Even better: use the official **`LiveContainer+SideStore`** combined `.ipa` so both take only **1 of your 3 free app slots**!
-- **LocalDevVPN** ([App Store](https://apps.apple.com/us/app/localdevvpn/id6755608044)) — Free App Store loopback VPN that **replaced `StosVPN`** in 2025/2026 for both SideStore refreshing and StikDebug JIT.
-- **iLoader** ([nab138/iloader](https://github.com/nab138/iloader)) or **idevice_pair** ([jkcoxson/idevice_pair](https://github.com/jkcoxson/idevice_pair)) — Desktop helper to install SideStore and generate/place the `.mobiledevicepairing` file in one click.
+- **[SideStore](https://github.com/SideStore/SideStore)** ([Docs](https://docs.sidestore.io/)) — Fork of AltStore that uses a local device pairing file + loopback VPN + Anisette v3 server to re-sign apps directly on your iPhone over Wi-Fi.
+- **[LiveContainer](https://github.com/LiveContainer/LiveContainer)** ([Docs](https://livecontainer.github.io/)) — Executes arbitrary `.ipa` binaries dynamically inside a single signed host container, completely bypassing Apple's 3-app free limit! Supports **tweak `.dylib` injection**, **multiple containers**, **`LiveContainer2`** (run two sideloaded apps simultaneously!), and **`LiveContainer+SideStore`** (combines both into **1 single app slot**!).
+- **[LocalDevVPN](https://apps.apple.com/us/app/localdevvpn/id6755608044)** (Free on App Store) — Official loopback tunnel app that **replaced `StosVPN`** and WireGuard in 2025/2026. Keeps all traffic 100% local on-device.
+- **[iLoader](https://github.com/nab138/iloader)** or **[idevice_pair](https://github.com/jkcoxson/idevice_pair)** — Desktop companion to install SideStore and generate/place the `.mobiledevicepairing` file.
 
-#### Quick Setup Walkthrough
-1. Install **LocalDevVPN** from the official App Store on your iPhone/iPad.
-2. Download **[iLoader](https://github.com/nab138/iloader/releases)** on Windows, macOS, or Linux, connect your device via USB, and tap **Trust** on your iPhone.
-3. Use iLoader to install **SideStore** (or **`LiveContainer+SideStore`**) and click **Manage Pairing File → Place** to inject your pairing file. *(If SideStore reports an ambiguous/invalid pairing file format, generate a fresh pairing file using [idevice_pair](https://github.com/jkcoxson/idevice_pair) and import it manually in SideStore settings.)*
-4. Enable **Developer Mode** (`Settings → Privacy & Security → Developer Mode`) and trust your Apple ID under `VPN & Device Management`.
-5. Turn on **LocalDevVPN**, open **SideStore**, and tap **Refresh All** once every 7 days — you can even automate it with an iOS **Shortcuts** automation!
+#### Step-by-Step Setup (Windows / macOS / Linux)
+1. Install **LocalDevVPN** from the Apple App Store on your iPhone/iPad.
+2. Download **[iLoader](https://github.com/nab138/iloader/releases)** on your computer and connect your device via USB → tap **Trust** on your iPhone.
+3. In iLoader, install **`LiveContainer+SideStore`** (or standalone **SideStore**), then click **Manage Pairing File → Place**.
+   - *Tip:* If SideStore ever throws `pairing file format is ambiguous` or `UDID not found`, generate a clean pairing file using **[idevice_pair](https://github.com/jkcoxson/idevice_pair)** and import it inside SideStore's Settings.
+4. On iOS: `Settings → General → VPN & Device Management` → Trust your Apple ID → enable **Developer Mode** under `Privacy & Security` (reboot when prompted).
+5. Turn ON **LocalDevVPN** → launch **SideStore** → sign in with your Apple ID (using a secondary Apple Account is fine!) → tap **Refresh All**.
+6. **Automate 7-Day Refreshes with Apple Shortcuts:**
+   - Open Apple **Shortcuts** → `Automation → + → Time of Day` (e.g., daily at 3:00 AM when charging, *Run Immediately*)
+   - Add actions: `Connect LocalDevVPN` → `Wait 3 seconds` → `SideStore: Refresh All Apps` → `Disconnect LocalDevVPN`!
 
 ---
 
 ### 3. AltStore Classic & AltStore PAL
-- **Official Repo:** [altstoreio/AltStore](https://github.com/altstoreio/AltStore) · **Website:** [altstore.io](https://altstore.io/)
-- **AltStore Classic:** Requires `AltServer` running on a Windows PC or Mac on the same Wi-Fi network; rock-solid reliability and official home of Riley Testut's **Delta** & **Clip**.
-- **AltStore PAL (EU):** Official Apple-notarized Alternative App Marketplace in the European Union (iOS 17.4+), hosting notarized apps (Delta, UTM SE, Epic Games Store, etc.) without 7-day expirations.
+- **Repo:** [altstoreio/AltStore](https://github.com/altstoreio/AltStore) · **Site:** [altstore.io](https://altstore.io/)
+- **AltStore Classic:** Runs `AltServer` on macOS/Windows and refreshes apps automatically whenever your iPhone and computer share Wi-Fi.
+- **AltStore PAL (EU DMA):** Apple-notarized alternative app marketplace for European Union users (`iOS 17.4+`) with zero 7-day expirations (hosts Delta, UTM SE, Epic Games Store, etc.).
 
 ---
 
-### 4. Sideloadly & Impactor (Desktop IPA Signers)
-- **[Sideloadly](https://sideloadly.io/)** (macOS / Windows) — Feature-packed desktop signer supporting Wi-Fi auto-refresh, free or paid Apple IDs, custom Bundle IDs, Apple Silicon Mac app export, and **built-in `.dylib` / `.deb` tweak injection** into IPAs!
-- **[claration/impactor](https://github.com/claration/impactor)** *(formerly **PlumeImpactor**, archived Nov 2026)* — Open-source Rust cross-platform desktop sideloader for macOS, Windows, and Linux supporting iOS 9.0+.
+### 4. Sideloadly & claration/impactor (Desktop Signers)
+- **[Sideloadly](https://sideloadly.io/)** (macOS / Windows) — Fast desktop signer with Wi-Fi auto-refresh, free/paid Apple ID support, custom Bundle ID / display name / minimum iOS spoofing, Apple Silicon Mac `.ipa` export, and built-in `.dylib`/`.deb`/`.framework` injection.
+- **[claration/impactor](https://github.com/claration/impactor)** *(formerly **PlumeImpactor**, archived Nov 2026)* — Open-source Rust cross-platform desktop sideloader for Linux, macOS, and Windows supporting iOS 9.0+.
 
 ---
 
-### 5. Feather, ESign, Scarlet & Paid Developer Certificates
+### 5. Feather, KSign, ESign, Scarlet & Paid Developer Certificates
 
-If you want **unlimited apps**, **zero 7-day refreshes**, **push notifications**, and **CarPlay/HealthKit entitlements** on any iOS version without a jailbreak, you can use a 1-year Apple Developer Certificate (`.p12` + `.mobileprovision`):
+Want **unlimited apps, 1-year validity, Push Notifications, and zero 7-day refreshing** on any iOS version?
 
-- **[Feather](https://github.com/claration/feather)** *(Highly Recommended)* — 100% free, open-source, zero-telemetry on-device signer built for Apple Developer certificates. Supports AltStore JSON repos, ElleKit `.dylib`/`.deb` tweak injection, and iOS 26 Liquid Glass compatibility patching.
-- **Paid Signing Certificates vs. Official \$99 Apple Developer Account:**
-  - **Official Apple Developer Program (\$99/yr):** Zero revoke risk, works for up to 100 iPhones/iPads, includes Xcode + TestFlight + push notifications.
-  - **Third-Party UDID Signing Services (e.g., Signulous, Kravasign, DxSign, MapleSign alternatives — typically \$7–\$20/yr):** Much cheaper, registers your UDID onto a shared developer/enterprise pool. **Tradeoff:** Apple periodically revokes shared third-party certificates (even paid ones), which can temporarily lock your sideloaded apps and trigger a 14–30 day Apple device cooldown blacklist.
-- **ESign / Scarlet / Free Enterprise Cert + Anti-Revoke DNS Method:**
-  - Works by installing a leaked/shared enterprise certificate and blocking Apple's OCSP revocation servers (`ocsp.apple.com`, `ocsp2.apple.com`, `ppq.apple.com`) via a custom DNS profile.
-  - **Risks to Know:** If the DNS profile drops even for a second (VPN switch, reboot, captive portal), Apple blacklists the cert on your device; additionally, **ESign is closed-source** and has had historical community privacy concerns — prefer **open-source Feather** whenever using your own certificate.
+- **[Feather](https://github.com/claration/feather)** *(Top Open-Source Pick)* — Clean, zero-telemetry on-device `.ipa` signer built for Apple Developer `.p12` + `.mobileprovision` certificates. Supports AltStore JSON repos, **ElleKit `.dylib`/`.deb` tweak injection**, and iOS 26 Liquid Glass compatibility patching.
+- **[KSign](https://github.com/Nyasami/Ksign)** — Open-source cleaner alternative to ESign with modern signing options.
+- **Certificate Sources — Honest Tradeoffs:**
+  - **Official Apple Developer Account (\$99/year):** Zero revoke risk, 100 devices, official TestFlight/Xcode/Push/CarPlay entitlements. Best long-term peace of mind.
+  - **Third-Party UDID Signing Services (\$7–\$20/year — e.g., Signulous, Kravasign, DxSign, AppTesters):** Registers your device UDID on a shared developer/enterprise pool. Much cheaper, **but Apple periodically revokes shared certs**, causing sudden app lockouts and 14–30 day Apple cooldown blacklists.
+  - **Free Enterprise Cert + Anti-Revoke DNS (ESign / Scarlet method):** Blocks Apple OCSP servers (`ocsp.apple.com`, `ocsp2.apple.com`, `ppq.apple.com`, `certs.apple.com`) via a custom DNS profile so revoked enterprise certs keep launching. **Major caveats:** One brief leak (VPN toggle, captive Wi-Fi, reboot before DNS loads) triggers an instant Apple device blacklist requiring a full erase/restore to clear; avoid closed-source ESign when open-source **Feather** is available.
 
 ---
 
-## ⚡ On-Device JIT (Just-In-Time Compilation) on iOS 17.4 – iOS 26+
+## On-Device JIT Compilation (iOS 14 → iOS 26 / iOS 27 TXM)
 
-High-performance emulators (**DolphiniOS**, **UTM**, **MeloNX**, **Amethyst-iOS / Minecraft Java**, **Play!**) require **JIT** to run at full speed. Apple tightened JIT debugging rules in iOS 17.4+, breaking old AltJIT workflows — here is how JIT works in 2026:
+Emulators (**DolphiniOS**, **UTM**, **MeloNX**, **Amethyst-iOS**, **Play!**, **ARMSX2**) need **JIT (Just-In-Time compilation)** to execute dynamic machine code at native speed. Apple broke old AltJIT workflows in **iOS 17.4+** (switching to RemoteXPC/RSD tunnels) and tightened memory signing again in **iOS 26+** with **TXM/SPTM**.
 
-| Tool | iOS Support | PC Needed? | Official Link | Notes |
+| Tool | Supported iOS | PC Needed? | Official Link | Notes |
 |---|---|---|---|---|
-| **[StikDebug](https://github.com/StikDebug/StikDebug)** | **iOS 17.4 – 26+** | ❌ **No** (on-device!) | [StikDebug/StikDebug](https://github.com/StikDebug/StikDebug) | **2026 Gold Standard.** Uses your pairing file + **LocalDevVPN** to attach a local debugger and enable JIT directly on your iPhone — even works inside **LiveContainer**! |
-| **[SideJITServer](https://github.com/nythepegasus/SideJITServer)** | iOS 17+ | ✅ Yes (same Wi-Fi) | [nythepegasus/SideJITServer](https://github.com/nythepegasus/SideJITServer) | Lightweight Python server on Windows/macOS/Linux triggered by an iOS Shortcut. |
-| **TrollStore / Jailbreak** | Supported versions | ❌ No | [opa334/TrollStore](https://github.com/opa334/TrollStore) | Native `get-task-allow` / unsandboxed JIT support without VPN tunneling. |
+| **[StikDebug](https://github.com/StikDebug/StikDebug)** | **`iOS 17.4 – 26+`** | **No** (100% on-device!) | [StikDebug/StikDebug](https://github.com/StikDebug/StikDebug) · [StikJIT](https://github.com/StikDebug/StikJIT) | **2026 Gold Standard.** Uses your pairing file + **LocalDevVPN** + automation scripts to cooperate with **iOS 26/27 TXM/SPTM** memory allocators. Works inside **LiveContainer**! |
+| **[SideJITServer](https://github.com/nythepegasus/SideJITServer)** | `iOS 17+` | Yes (same Wi-Fi) | [nythepegasus/SideJITServer](https://github.com/nythepegasus/SideJITServer) | Lightweight Python server triggered via an iOS Shortcut. |
+| **[JitStreamer](https://github.com/jkcoxson/JitStreamer)** | Historical (`iOS 15–16`, archived) | VPN-based | [jkcoxson/JitStreamer](https://github.com/jkcoxson/JitStreamer) | Pioneered remote JIT over WireGuard; superseded by StikDebug. |
+| **TrollStore / Jailbreak** | Supported firmware | **No** | [opa334/TrollStore](https://github.com/opa334/TrollStore) | Native `get-task-allow` / unsandboxed JIT with zero VPN overhead. |
+
+### Apps Confirmed Supporting iOS 26 TXM JIT (via StikDebug)
+As documented by [SideStore Docs](https://docs.sidestore.io/docs/advanced/jit), apps updated with TXM-compatible JIT allocators include: **UTM**, **Amethyst-iOS (Minecraft Java)**, **MeloNX**, **DolphiniOS** (up to 26.6), **Manic EMU**, **Flycast (iOS 26 fork)**, **Geode SDK**, **MeloCafe**, **ARMSX2 (PS2)**, **maciOS**, and **DukeX**.
 
 ---
 
 <div align="center">
 
-[🏠 Home](../README.md) · [← 🛠️ Jailbreak Guides](03-JAILBREAK-GUIDES.md) · [Next: ✨ No-Jailbreak Customization →](05-NO-JAILBREAK-CUSTOMIZATION.md)
+[Home](../README.md) · [← 03 Jailbreak Guides](03-JAILBREAK-GUIDES.md) · [Next: 05 No-JB Customization →](05-NO-JAILBREAK-CUSTOMIZATION.md)
 
 </div>

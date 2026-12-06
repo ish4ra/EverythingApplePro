@@ -1,88 +1,104 @@
 <div align="center">
 
-[🏠 Home](../README.md) · [← 📦 Sideloading A–Z](04-SIDELOADING-A-TO-Z.md) · [Next: 🏪 Package Managers & Repos →](06-PACKAGE-MANAGERS-AND-REPOS.md) · [📖 Glossary](../GLOSSARY.md)
+[Home](../README.md) · [← 04 Sideloading A–Z](04-SIDELOADING-A-TO-Z.md) · **05 No-JB Customization** · [06 Package Managers & Repos →](06-PACKAGE-MANAGERS-AND-REPOS.md) · [Glossary](../GLOSSARY.md)
 
 </div>
 
-# ✨ Chapter 05 — No-Jailbreak Customization (SparseRestore, BookRestore & In-Place Injection)
+# Chapter 05 — No-Jailbreak Customization (SparseRestore, BookRestore, TrollStore Tools & Zero-Exploit Tricks)
 
-Even if your iPhone or iPad is on **iOS 17, iOS 18, or iOS 26** without a full jailbreak, a thriving ecosystem of **jailed customization tools** lets you unlock hidden Apple hardware flags, inject tweaks into apps, and customize SpringBoard behavior without modifying the sealed system volume.
-
----
-
-## 🧰 Modern Jailed Customization Tools Matrix (2026)
-
-| Tool | Exploit / Mechanism | Supported iOS | Platform | Official Repo |
-|---|---|---|---|---|
-| **[Nugget](https://github.com/leminlimez/Nugget)** | **SparseRestore** (`17.0–18.1.1`) · **BookRestore** (`18.2–26.1`, `26.2b1`) · Partial flags (`26.2+`) | `iOS 17.0 – 26.1` (+ limited `26.2+`) | Windows / macOS / Linux | [leminlimez/Nugget](https://github.com/leminlimez/Nugget) |
-| **[misaka26](https://github.com/straight-tamago/misaka26)** | SparseRestore / BookRestore (MobileGestalt + Feature Flags) | `iOS / iPadOS 16.0 – 26.1` (`26.2b1`) | macOS / Windows | [straight-tamago/misaka26](https://github.com/straight-tamago/misaka26) |
-| **[TrollFools](https://github.com/Lessica/TrollFools)** | `insert_dylib` + `ChOma` (via TrollStore) | `iOS 14.0 – 16.6.1`, `16.7 RC`, `17.0` | On-device (TrollStore) | [Lessica/TrollFools](https://github.com/Lessica/TrollFools) |
-| **[Cowabunga Lite](https://github.com/leminlimez/CowabungaLite)** | Partial iTunes Backup Restore (no exploit!) | `iOS 15.0+` (all versions) | Windows / macOS | [leminlimez/CowabungaLite](https://github.com/leminlimez/CowabungaLite) *(archived)* |
-| **[Cowabunga](https://github.com/leminlimez/Cowabunga)** | **MacDirtyCow** (`CVE-2022-46689`) | `iOS 14.0–15.7.1`, `16.0–16.1.2` | On-device IPA | [leminlimez/Cowabunga](https://github.com/leminlimez/Cowabunga) *(archived)* |
-| **[PureKFD](https://github.com/Lrdsnow/PureKFD)** | MDC / KFD / Exploit-based Jailed Package Manager | `iOS 15.0 – 18.0` / `18.1b4` | On-device IPA | [Lrdsnow/PureKFD](https://github.com/Lrdsnow/PureKFD) |
+Even on completely unjailbroken iPhones and iPads running **iOS 16, 17, 18, or 26**, a rich generation of **jailed customization toolkits** lets you unlock Apple-gated hardware features, inject `.dylib` tweaks directly into App Store apps, run custom animated lock screens, and customize UI flags without touching the sealed system volume.
 
 ---
 
-## 1. Nugget (`leminlimez/Nugget`)
+## Exploit Classes Behind Jailed Customization
 
-The most actively maintained desktop customization toolkit for modern iOS (`SparseRestore` on `17.0–18.1.1`, **`BookRestore`** on `18.2–26.1` & `26.2 beta 1`).
+| Mechanism | Supported iOS | What It Can Modify | Key Tools |
+|---|---|---|---|
+| **Zero-Exploit (Apple Native / Backup Plist)** | **All iOS 15–26+** | Supervision, OTA blocking, Carrier/Status bar tweaks, custom DNS ad-blocking, WebClip icons | `Cowabunga Lite`, Apple Configurator, NextDNS/AdGuard |
+| **MacDirtyCow (`CVE-2022-46689`)** | `14.0–15.7.1`, `16.0–16.1.2` | Limited arbitrary read-only file overwrites in RAM (fonts, dock, sounds, SpringBoard UI) | `Cowabunga`, `Santander`, `PureKFD` |
+| **KFD (`Smith` / `Landa` / `Puaf`)** | `16.0–16.6 beta 1` | Kernel read/write primitives enabling on-device theming & jailed tweaks | `PureKFD`, `Misaka`, `Picasso` |
+| **CoreTrust (`TrollStore 2`)** | `14.0–16.6.1`, `16.7 RC`, `17.0` | Permanent unsandboxed root helpers & in-place App Store `.dylib` injection | `TrollFools`, `Geranium`, `Helium`, `TrollSpeed`, `Filza` |
+| **SparseRestore** | `17.0 – 18.1.1` | Backup-restore path traversal writing `MobileGestalt` & system plists | **`Nugget`**, **`misaka26`**, **`TrollRestore`** |
+| **BookRestore** | `18.2 – 26.1` (`26.2 beta 1`) | Successor restore primitive writing `MobileGestalt`, Feature Flags & Eligibility | **`Nugget`**, **`misaka26`** |
 
-### Headline Features
-- **MobileGestalt Unlocks (`≤ iOS 26.1 / 26.2b1`):**
-  - Enable **Dynamic Island** on notched / Home-button iPhones (plus option to **suppress Dynamic Island** completely — even on `iOS 26.2+`)
-  - Enable **80% Charge Limit** & detailed Battery Cycle settings on older iPhones
-  - Enable **Always-On Display (AoD)** *(caution: OLED burn-in risk on non-LTPO screens)*
-  - Enable **Stage Manager** & iPad multitasking features
-  - Enable **Boot Chime**, **Action Button** / **Camera Control** Settings pages, **Tap to Wake** (iPhone SE), and **Collision SOS**
-  - Disable regional **Camera Shutter Sound** (e.g., JP/KR models) and Wallpaper Parallax
-  - **Apple Intelligence** eligibility toggles (version-dependent)
+---
+
+## 1. Nugget (`leminlimez/Nugget`) — Complete Reference
+
+- **Official Repo:** [leminlimez/Nugget](https://github.com/leminlimez/Nugget) (Windows / macOS / Linux)
+- **Support:** `SparseRestore` (`17.0–18.1.1`) · `BookRestore` (`18.2–26.1` + `26.2 beta 1`) · Selected non-MobileGestalt toggles (such as Dynamic Island suppression) continue working even on `iOS 26.2+`.
+
+### What Nugget Unlocks
+- **MobileGestalt Hardware Flags (`≤ iOS 26.1 / 26.2b1`):**
+  - Enable **Dynamic Island** on notched / Home-button iPhones (including iPhone Air subtype on iOS 26) — OR **completely suppress Dynamic Island** (works even on `26.2+`)
+  - Enable **80% Charge Limit** & Battery Health cycle controls on older iPhones
+  - Enable **Always-On Display (AoD)** *(warning: potential OLED burn-in & higher standby drain on non-LTPO displays)*
+  - Enable **Stage Manager** & iPad multitasking on unsupported iPads
+  - Enable **Boot Chime**, **Tap to Wake** (iPhone SE 2/3), **Collision SOS**, **Action Button** / **Camera Control** / **Apple Pencil** settings pages
+  - Disable regional **Camera Shutter Sound** (e.g., Japan/Korea models) & Wallpaper Parallax
+  - **Apple Intelligence** eligibility enabler (firmware-dependent)
 - **iOS 26 Feature Flags (`26.0 – 26.1`):**
-  - **Disable Liquid Glass / Force Solarium Fallback** (including granular options for Lock Screen Clock & Dock)
-  - Disable AirDrop "10-minute Everyone" timeout
+  - **Disable Liquid Glass / Force Solarium Fallback** — globally or granularly (Lock Screen Clock / Dock)
+  - Disable AirDrop "10-Minute Everyone" timeout
   - Enable Kiosk Mode, Lock Screen clock animations, and custom animated **MercuryPoster** wallpapers (`.tendies`)
 
-### Basic Setup
-1. Turn **OFF** `Find My iPhone` temporarily before applying restores.
-2. Export your device-specific `com.apple.MobileGestalt.plist` using the official **Save MobileGestalt** Apple Shortcut linked in Nugget's README.
-3. Transfer the `.plist` to your PC/Mac, connect your device via USB (enable **Developer Mode** for BookRestore), open **Nugget**, toggle desired tweaks, and click **Apply**.
-4. **Always keep an unmodified copy of your original `MobileGestalt.plist`** so you can revert cleanly!
-
-> [!CAUTION]
-> **Apple patched MobileGestalt writes in `iOS 26.2+`.** Never enable risky toggles like "iPadOS Mode on iPhone" or "Internal Storage Info" without a full local Finder/iTunes backup — misconfigured MobileGestalt files can cause a bootloop requiring a full DFU restore to the latest signed iOS!
+### Safe Workflow & Rollback Rules
+1. Make a full encrypted Finder/iTunes backup first.
+2. Temporarily disable **Find My iPhone** (`Settings → [Your Name] → Find My`).
+3. Enable **Developer Mode** (required for `BookRestore` + `pymobiledevice3` tunnel).
+4. Run the official **Save MobileGestalt** Apple Shortcut (linked in Nugget's README) to export `com.apple.MobileGestalt.plist` and copy it to your computer. **Save an untouched backup copy of this file!**
+5. Connect via USB, run Nugget as Administrator/sudo (for `pymobiledevice3` tunnel), select only the toggles you want, and apply.
+6. **Avoid high-risk flags** like "iPadOS Mode on iPhone" or "Internal Storage Info" on a primary daily-driver device — bad MobileGestalt edits can trigger a bootloop requiring a full DFU restore.
 
 ---
 
 ## 2. misaka26 (`straight-tamago/misaka26`)
 
-Companion desktop customization suite supporting **`iOS/iPadOS 16.0 – 26.1` (+ `26.2 beta 1`)**:
-
-- **Built-in TrollStore Installer** for `iOS 15.2 – 16.7 RC (20H18)` & `17.0`
-- **TrollPad** — Multi-window iPad-style multitasking on iPhone (`iOS 18.0+`, requires macOS)
-- **Gaming & Pro Unlocks (`iOS 26.0+`):** Enable PWM dimming controls, Security Research Device (SRD) mode flag, and allow installing M-chip/Pro-only App Store AAA games (e.g., Resident Evil 4)
-- Full **MobileGestalt** suite: Dynamic Island, Charge Limit, AoD, Stage Manager, Landscape Face ID, Old Photos UI (`iOS 18.0`), Metal HUD, and shutter sound toggle.
-
----
-
-## 3. TrollFools (`Lessica/TrollFools`) — In-Place Tweak Injection Without a Jailbreak
-
-If you have **TrollStore 2** (`iOS 14.0–16.6.1`, `16.7 RC`, `17.0`), **TrollFools** lets you inject `.dylib` / `.deb` / `.framework` tweaks **directly into official App Store apps in place** — no resigning, no losing iCloud sync, no losing push notifications, and no breaking app data!
-
-- **How It Works:** Uses `insert_dylib` + `ChOma` (CoreTrust re-signing) directly on the installed app binary.
-- **Great Uses:** Injecting ad-blockers/enhancers into YouTube (`YTLite`), X/Twitter (`BHTwitter`), Reddit, or social/media apps while keeping official App Store logins intact.
-- **No TrollStore?** You can achieve similar app-level tweak injection on **any iOS version** by injecting `.dylib`/`.deb` files while signing an `.ipa` using **[Feather](https://github.com/claration/feather)** (on-device, via ElleKit) or **[Sideloadly](https://sideloadly.io/)** (desktop).
+- **Official Repo:** [straight-tamago/misaka26](https://github.com/straight-tamago/misaka26) (`iOS / iPadOS 16.0 – 26.1` & `26.2 beta 1`)
+- **Standout Exclusive Features:**
+  - **Built-in TrollStore Installer** for `iOS 15.2 – 16.7 RC (20H18)` & `17.0`
+  - **TrollPad** — True iPadOS multi-window multitasking on iPhone (`iOS 18.0+`, requires macOS)
+  - **iOS 26 Pro Unlocks:** Enable **PWM dimming** controls, **Security Research Device (SRD)** mode flag, and allow downloading **M-chip / Pro-chip exclusive App Store AAA games** (e.g., *Resident Evil 4*)
+  - Full **MobileGestalt** suite: Dynamic Island, Charge Limit, AoD + AoD Vibrancy, Landscape Face ID, Old Photos UI (`18.0`), Metal HUD, Developer Mode, Stage Manager, and regional shutter-sound disable.
 
 ---
 
-## 4. Cowabunga Lite, Cowabunga & PureKFD (Classic & No-Exploit)
+## 3. Essential TrollStore Power-User Utilities (`14.0–16.6.1`, `16.7 RC`, `17.0`)
 
-- **[Cowabunga Lite](https://github.com/leminlimez/CowabungaLite):** Works on **any iOS 15+ version** with zero exploits by modifying backup plist files — lets you apply custom Home Screen icon themes (WebClips without Shortcuts banner redirect), hide Dock/Home Bar, customize Carrier text/Status Bar, enable Supervision (for DelayOTA!), and disable OTA updates.
-- **[Cowabunga](https://github.com/leminlimez/Cowabunga) (MacDirtyCow, `14.0–16.1.2`):** On-device icon theming, custom fonts, passcodes, lock screen chimes, and SpringBoard tweaks.
-- **[PureKFD](https://github.com/Lrdsnow/PureKFD):** Repo-based jailed tweak/theme manager supporting MDC/KFD/exploit-based tweaks across iOS 15–18.0.
+Because TrollStore grants unsandboxed & root-helper entitlements without a full jailbreak, an entire category of "jailed tweaks" exists exclusively for TrollStore:
+
+| Utility | Official Repo | What It Does |
+|---|---|---|
+| **[TrollFools](https://github.com/Lessica/TrollFools)** | [Lessica/TrollFools](https://github.com/Lessica/TrollFools) | **In-place `.dylib` / `.deb` / `.framework` injection** directly into installed App Store apps using `insert_dylib` + `ChOma`. Keeps push notifications, iCloud sync, and App Store updates intact! |
+| **[Geranium](https://github.com/c22dev/Geranium)** | [c22dev/Geranium](https://github.com/c22dev/Geranium) | All-in-one TrollStore power toolkit: **LocSim** (system-wide GPS spoofing), **Daemon Manager**, **Cache Cleaner**, **ScreenTime Remover**, and **Device Supervisor** (for DelayOTA!). |
+| **[TrollSpeed](https://github.com/Lessica/TrollSpeed)** | [Lessica/TrollSpeed](https://github.com/Lessica/TrollSpeed) | Live floating upload/download network speed monitor right below the status bar. |
+| **[Helium](https://github.com/leminlimez/Helium)** | [leminlimez/Helium](https://github.com/leminlimez/Helium) *(archived)* | Customizable persistent Status Bar / HUD widgets (battery temp, clock with seconds, memory, weather) via TrollStore. |
+| **Filza (TrollStore Edition)** | `tigisoftware.com` | Full root filesystem browser, plist editor, and `.ipa` manager without a full jailbreak. |
+| **AppStore++ (TrollStore IPA)** | TrollStore community | Downgrade official App Store apps to older builds and block forced updates. |
+
+---
+
+## 4. Cowabunga Lite, Cowabunga & PureKFD
+
+- **[Cowabunga Lite](https://github.com/leminlimez/CowabungaLite)** *(archived, still works on all iOS 15+)* — Uses clean partial backup restores (zero exploit required!) to apply custom icon themes via bannerless WebClips, hide Dock/Home Bar, set custom Carrier / Status Bar text, enable **Supervision** (for DelayOTA), and disable OTA update checks.
+- **[Cowabunga](https://github.com/leminlimez/Cowabunga)** *(MacDirtyCow `14.0–16.1.2`)* — On-device icon theming, custom system fonts, custom passcode button images, lock screen chimes, and SpringBoard tweaks.
+- **[PureKFD](https://github.com/Lrdsnow/PureKFD)** (`15.0–18.0/18.1b4`) — Repo-driven jailed package manager supporting MDC & KFD customization packages.
+
+---
+
+## 5. Zero-Exploit Power-User Tricks (Works on EVERY iOS Version Forever)
+
+Even on a brand-new iPhone 17 running the latest patched iOS `26.x`, these Apple-native power-user setups require **zero exploits and zero sideloading**:
+
+1. **System-Wide Encrypted DNS Ad-Blocking:** Install an official **NextDNS** (`my.nextdns.io`) or **AdGuard DNS** (`adguard-dns.io`) DNS-over-HTTPS (`.mobileconfig`) profile under `Settings → General → VPN & Device Management`. Blocks ads, telemetry, and trackers across Safari and third-party apps with zero VPN battery overhead.
+2. **Block Apple OTA Updates Forever:** Follow **[ios.cfw.guide/blocking-updates](https://ios.cfw.guide/blocking-updates/)** to install the signed tvOS beta profile so your iPhone stays pinned on a future jailbreakable firmware.
+3. **Bannerless Custom Icon Themes:** Combine Apple **Shortcuts** (`Open App`) or **Cowabunga Lite** WebClips with clean dark icon packs to theme your Home Screen without SpringBoard hooks.
+4. **Apple Shortcuts Automation for Sideloading:** Pair **LocalDevVPN** + **SideStore** inside a daily charging automation so your sideloaded apps auto-refresh every week with zero manual clicks.
 
 ---
 
 <div align="center">
 
-[🏠 Home](../README.md) · [← 📦 Sideloading A–Z](04-SIDELOADING-A-TO-Z.md) · [Next: 🏪 Package Managers & Repos →](06-PACKAGE-MANAGERS-AND-REPOS.md)
+[Home](../README.md) · [← 04 Sideloading A–Z](04-SIDELOADING-A-TO-Z.md) · [Next: 06 Package Managers & Repos →](06-PACKAGE-MANAGERS-AND-REPOS.md)
 
 </div>

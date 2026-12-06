@@ -109,12 +109,18 @@ A plain-English reference to every technical term, acronym, exploit class, and s
 ## T
 
 - **Tethered Jailbreak** — Historical model where the device **cannot boot at all** without being connected to a computer running the jailbreak tool.
-- **Theos** — Cross-platform developer toolchain (`theos/theos`) for compiling iOS jailbreak tweaks, Logos hooks, and `.deb` packages on macOS, Linux, or Windows WSL.
-- **TrollStore** — Permanent jailed `.ipa` installer (`opa334/TrollStore`) exploiting CoreTrust bugs on iOS 14.0–16.6.1, 16.7 RC, and 17.0. Apps installed via TrollStore never expire, ignore the 3-app limit, and can hold root/unsandboxed entitlements.
+- **Theos & Orion** — Cross-platform developer toolchain ([theos/theos](https://github.com/theos/theos)) for compiling iOS tweaks in Objective-C/Logos or pure Swift ([theos/orion](https://github.com/theos/orion)) on macOS, Linux, or Windows WSL.
+- **TrollStore** — Permanent jailed `.ipa` installer ([opa334/TrollStore](https://github.com/opa334/TrollStore)) exploiting CoreTrust bugs on iOS `14.0–16.6.1`, `16.7 RC`, and `17.0`. Apps installed via TrollStore never expire, ignore the 3-app limit, and can hold root/unsandboxed entitlements.
+- **TubeRepair** — Legacy iOS tweak (`cydia.bag-xml.com`) that restores video playback inside classic skeuomorphic YouTube apps (`1.0–2.2.0`) via self-hostable or community backend servers.
 - **Tweak** — A modification (typically a `.dylib` + `.plist` filter packaged as a `.deb`) that hooks into iOS system components or apps to add features, customize UI, or alter behavior.
+- **TXM (Trusted Execution Monitor)** — Strict Apple code-signing & dynamic-memory monitor on modern Apple Silicon (`iOS 26+`) that restricts JIT allocation, requiring updated emulator allocators cooperating with `StikDebug` automation scripts.
 
 ## U
 
 - **UDID (Unique Device Identifier)** — Unique hardware identifier required when registering an iPhone/iPad to an Apple Developer provisioning profile or paid signing service.
-- **Untethered Jailbreak** — The "holy grail" jailbreak type: persists automatically across every reboot with no app and no computer needed (e.g., `evasi0n`, `Pangu 7/8/9`, `Fugu14`, `EverPwnage`).
+- **Untethered Jailbreak** — The "holy grail" jailbreak type: persists automatically across every reboot with no app and no computer needed (e.g., `evasi0n`, `Pangu 7/8/9`, `Fugu14`, `EverPwnage`, `Carbon + iocaste`).
 - **Userspace Reboot** — Soft restart of all iOS userland processes (`launchd` onward) without rebooting the XNU kernel, preserving an active semi-untethered jailbreak while cleanly reloading all daemons.
+
+## V
+
+- **Veteris** — Community legacy App Store client (open-source revival at [victorlobe/Veteris](https://github.com/victorlobe/Veteris)) allowing vintage `iOS 5–8` devices to browse and install archived 32-bit `.ipa` apps and games.
