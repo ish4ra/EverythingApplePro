@@ -14,10 +14,10 @@ Everything that sits underneath your tweaks: APT package managers, Unix bootstra
 
 | Manager | Status (2026) | Rootless / RootHide | Bootstrap | Official Repo | Best For |
 |---|---|---|---|---|---|
-| **[Sileo](https://github.com/Sileo/Sileo)** | **Primary Standard** | Native | Procursus / RootHide | [Sileo/Sileo](https://github.com/Sileo/Sileo) | Fast native Swift UI, modern APT backend, default on Dopamine, palera1n, Taurine, and Odyssey. |
-| **[Zebra](https://github.com/zbrateam/Zebra)** | **Active** | Native | Procursus / Legacy | [zbrateam/Zebra](https://github.com/zbrateam/Zebra) | Ultra-lightweight UIKit manager spanning **iOS 9 through modern rootless iOS 26** with great batch queue controls. |
+| <img src="../assets/icons/sileo.png" width="18" height="18" valign="middle" /> &nbsp;**[Sileo](https://github.com/Sileo/Sileo)** | **Primary Standard** | Native | Procursus / RootHide | [Sileo/Sileo](https://github.com/Sileo/Sileo) | Fast native Swift UI, modern APT backend, default on Dopamine, palera1n, Taurine, and Odyssey. |
+| <img src="../assets/icons/zebra.png" width="18" height="18" valign="middle" /> &nbsp;**[Zebra](https://github.com/zbrateam/Zebra)** | **Active** | Native | Procursus / Legacy | [zbrateam/Zebra](https://github.com/zbrateam/Zebra) | Ultra-lightweight UIKit manager spanning **iOS 9 through modern rootless iOS 26** with great batch queue controls. |
 | **[Irisin (ex-Saily)](https://github.com/Lakr233/Irisin)** | **Active** | Native | Procursus | [Lakr233/Irisin](https://github.com/Lakr233/Irisin) | Modern open-source package manager successor to Saily by Lakr233. |
-| **[Cydia](https://github.com/sbingner/cydia)** | **Legacy Only (`≤ iOS 14`)** | Rootful only | Telesphoreo / Elucubratus | [sbingner/cydia](https://github.com/sbingner/cydia) | Created by Jay Freeman (**saurik**) in 2008. Still standard on legacy iOS 2–14 devices; obsolete on iOS 15+ rootless jailbreaks. |
+| <img src="../assets/icons/cydia.png" width="18" height="18" valign="middle" /> &nbsp;**[Cydia](https://github.com/sbingner/cydia)** | **Legacy Only (`≤ iOS 14`)** | Rootful only | Telesphoreo / Elucubratus | [sbingner/cydia](https://github.com/sbingner/cydia) | Created by Jay Freeman (**saurik**) in 2008. Still standard on legacy iOS 2–14 devices; obsolete on iOS 15+ rootless jailbreaks. |
 | **Installer 5** | Historical / Niche | Limited | Legacy | AppTapp | Spiritual successor to the original 2007 iPhone OS 1.0 `Installer.app`. |
 
 ---
