@@ -68,9 +68,22 @@ make package install
 
 ```bash
 # Quick Frida examples over USB
-frida-ps -Ua                                    # List running iOS apps
+frida-ps -Ua                                         # List running iOS apps
 frida-trace -U -f com.example.app -m "*[*Login* *]"  # Trace Obj-C methods matching Login
 ```
+
+---
+
+## 2.5. FairPlay IPA Decryption & Personal App Archival (Research / DIY Injection)
+
+App Store binaries are encrypted with Apple's **FairPlay DRM** (`LC_ENCRYPTION_INFO_64`) on disk and decrypted in RAM by the kernel when launched. Security researchers and power users building their own tweaked IPAs (e.g., injecting `YTLite` or `BHTwitter` into an app they legally downloaded from the App Store) decrypt their own installed binaries on a jailbroken or TrollStore device:
+
+| Tool | Environment | Official Repo | How It Works |
+|---|---|---|---|
+| **[TrollDecrypt](https://github.com/donato-fiore/TrollDecrypt)** | **TrollStore** (`14.0–17.0`, no JB needed!) | [donato-fiore/TrollDecrypt](https://github.com/donato-fiore/TrollDecrypt) | One-tap on-device GUI that dumps a clean decrypted `.ipa` from any app you installed from the App Store. |
+| **[frida-ios-dump](https://github.com/AloneMonkey/frida-ios-dump)** | Jailbroken + Frida (`macOS`/`Linux`/`Windows`) | [AloneMonkey/frida-ios-dump](https://github.com/AloneMonkey/frida-ios-dump) | Attaches via Frida over USB (`iproxy`) to dump decrypted Mach-O binaries & package them directly into an `.ipa`. |
+| **[bagbak](https://github.com/ChiChou/bagbak)** | Jailbroken + Frida *(archived)* | [ChiChou/bagbak](https://github.com/ChiChou/bagbak) | Frida-based dumper that also decrypts embedded App Extensions & Watch plugins. |
+| **Apple XNU Source** | Reference | [apple-oss-distributions/xnu](https://github.com/apple-oss-distributions/xnu) | Official open-source XNU kernel for studying Mach-O loading & sandbox internals. |
 
 ---
 
