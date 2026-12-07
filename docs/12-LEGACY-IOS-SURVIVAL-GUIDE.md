@@ -1,6 +1,6 @@
 <div align="center">
 
-[Home](../README.md) · [← 11 Dev & Security Research](11-DEVELOPER-AND-SECURITY-RESEARCH.md) · **12 Legacy iOS Survival** · [Glossary](../GLOSSARY.md)
+[Home](../README.md) · [← 11 Dev & Security Research](11-DEVELOPER-AND-SECURITY-RESEARCH.md) · **12 Legacy iOS Survival** · [13 Communities & Archives →](13-COMMUNITIES-WIKIS-AND-ARCHIVES.md) · [Glossary](../GLOSSARY.md)
 
 </div>
 
@@ -73,6 +73,6 @@ If you want to build a nostalgic iOS collection (or turn an old iPhone into a de
 
 <div align="center">
 
-[Home](../README.md) · [← 11 Dev & Security Research](11-DEVELOPER-AND-SECURITY-RESEARCH.md) · [Glossary](../GLOSSARY.md)
+[Home](../README.md) · [← 11 Dev & Security Research](11-DEVELOPER-AND-SECURITY-RESEARCH.md) · [Next: 13 Communities & Archives →](13-COMMUNITIES-WIKIS-AND-ARCHIVES.md)
 
 </div>

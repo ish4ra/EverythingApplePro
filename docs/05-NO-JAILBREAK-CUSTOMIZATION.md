@@ -69,12 +69,15 @@ Because TrollStore grants unsandboxed & root-helper entitlements without a full 
 
 | Utility | Official Repo | What It Does |
 |---|---|---|
-| **[TrollFools](https://github.com/Lessica/TrollFools)** | [Lessica/TrollFools](https://github.com/Lessica/TrollFools) | **In-place `.dylib` / `.deb` / `.framework` injection** directly into installed App Store apps using `insert_dylib` + `ChOma`. Keeps push notifications, iCloud sync, and App Store updates intact! |
-| **[Geranium](https://github.com/c22dev/Geranium)** | [c22dev/Geranium](https://github.com/c22dev/Geranium) | All-in-one TrollStore power toolkit: **LocSim** (system-wide GPS spoofing), **Daemon Manager**, **Cache Cleaner**, **ScreenTime Remover**, and **Device Supervisor** (for DelayOTA!). |
+| <img src="../assets/icons/trollfools.png" width="18" height="18" valign="middle" /> &nbsp;**[TrollFools](https://github.com/Lessica/TrollFools)** | [Lessica/TrollFools](https://github.com/Lessica/TrollFools) | **In-place `.dylib` / `.deb` / `.framework` injection** directly into installed App Store apps using `insert_dylib` + `ChOma`. Keeps push notifications, iCloud sync, and App Store updates intact! |
+| <img src="../assets/icons/geranium.png" width="18" height="18" valign="middle" /> &nbsp;**[Geranium](https://github.com/c22dev/Geranium)** | [c22dev/Geranium](https://github.com/c22dev/Geranium) | All-in-one TrollStore power toolkit: **LocSim** (system-wide GPS spoofing), **Daemon Manager**, **Cache Cleaner**, **ScreenTime Remover**, and **Device Supervisor** (for DelayOTA!). |
+| **[MuffinStore](https://github.com/mineek/MuffinStore)** | [mineek/MuffinStore](https://github.com/mineek/MuffinStore) | Modern open-source **App Store app downgrader** for TrollStore & jailbroken iOS (successor to AppStore++ workflows). |
+| **[TrollDecrypt](https://github.com/donato-fiore/TrollDecrypt)** | [donato-fiore/TrollDecrypt](https://github.com/donato-fiore/TrollDecrypt) | On-device FairPlay `.ipa` decrypter for TrollStore — cleanly export decrypted IPAs from your own installed apps for backup or DIY tweak injection! |
 | **[TrollSpeed](https://github.com/Lessica/TrollSpeed)** | [Lessica/TrollSpeed](https://github.com/Lessica/TrollSpeed) | Live floating upload/download network speed monitor right below the status bar. |
 | **[Helium](https://github.com/leminlimez/Helium)** | [leminlimez/Helium](https://github.com/leminlimez/Helium) *(archived)* | Customizable persistent Status Bar / HUD widgets (battery temp, clock with seconds, memory, weather) via TrollStore. |
+| **[TrollBox](https://github.com/c22dev/TrollBox)** | [c22dev/TrollBox](https://github.com/c22dev/TrollBox) *(archived)* | Classic multi-tool TrollStore box bundling AirSpammer, passcode theming, Carrier changer, location spoofing, and gestures. |
 | **Filza (TrollStore Edition)** | `tigisoftware.com` | Full root filesystem browser, plist editor, and `.ipa` manager without a full jailbreak. |
-| **AppStore++ (TrollStore IPA)** | TrollStore community | Downgrade official App Store apps to older builds and block forced updates. |
+| **Apps Manager (TrollStore)** | `tigisoftware.com` | Back up, export, restore, and wipe individual app data containers cleanly. |
 
 ---
 

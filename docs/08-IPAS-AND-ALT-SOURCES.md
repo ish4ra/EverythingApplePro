@@ -46,7 +46,15 @@ A complete directory of open-source sideloadable applications, high-performance 
 | **[a-Shell](https://github.com/holzschu/a-shell)** | Local Terminal | App Store / Sideload | [holzschu/a-shell](https://github.com/holzschu/a-shell) | Fast native multi-window terminal with Python, Lua, C/C++ (clang), `ffmpeg`, `yt-dlp`, and TeX! |
 | **[Blink Shell](https://github.com/blinksh/blink)** | SSH / Mosh | App Store / Open Source | [blinksh/blink](https://github.com/blinksh/blink) | Pro-grade Mosh & SSH mobile shell with hardware keyboard support and VS Code remote integration. |
 | <img src="../assets/icons/aidoku.png" width="18" height="18" valign="middle" /> &nbsp;**[Aidoku](https://github.com/Aidoku/Aidoku)** | Manga Reader | Sideload / TestFlight | [Aidoku/Aidoku](https://github.com/Aidoku/Aidoku) | Clean, blazing-fast native Swift manga reader with modular WASM sources. |
+| **[Suwatte](https://github.com/Suwatte/Suwatte)** | Manga / Comics | App Store / Sideload | [Suwatte/Suwatte](https://github.com/Suwatte/Suwatte) | Modern iOS/iPadOS comic & manga reader supporting OPDS, local CBZ/CBR, and community runners. |
 | **[Paperback](https://github.com/Paperback-iOS/app)** | Manga Reader | App Store / Sideload | [Paperback-iOS/app](https://github.com/Paperback-iOS/app) | Ad-free open-source manga reader with external source extensions. |
+| **[Swiftfin](https://github.com/jellyfin/Swiftfin)** | Media Client | App Store / Open Source | [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) | Native SwiftUI Jellyfin client for iPhone, iPad, and Apple TV with VLCKit playback. |
+| **[Moonlight iOS](https://github.com/moonlight-stream/moonlight-ios)** | Game Streaming | App Store / Sideload | [moonlight-stream/moonlight-ios](https://github.com/moonlight-stream/moonlight-ios) | Low-latency 120Hz PC game streaming client for **Sunshine / Apollo** hosts (see [ish4ra's Apollo + Artemis guide](https://github.com/ish4ra/apollo-artemis-game-streaming-guide)). |
+| **[LocalSend](https://github.com/localsend/localsend)** | File Transfer | App Store / Open Source | [localsend/localsend](https://github.com/localsend/localsend) | Open-source cross-platform AirDrop alternative across iOS, Windows, Linux, Android, and macOS. |
+| **[Tailscale](https://github.com/tailscale/tailscale)** | Mesh VPN | App Store / Open Source | [tailscale/tailscale](https://github.com/tailscale/tailscale) | Zero-config WireGuard mesh VPN for private homelab & remote self-hosted services. |
+| **[ProxyPin](https://github.com/wanghongenpin/proxypin)** | HTTP(S) Proxy | Sideload / App Store | [wanghongenpin/proxypin](https://github.com/wanghongenpin/proxypin) | Open-source on-device HTTP(S) traffic capture & API debugger. |
+| **[Userscripts](https://github.com/quoid/userscripts)** | Safari Extension | App Store / Open Source | [quoid/userscripts](https://github.com/quoid/userscripts) | Open-source Tampermonkey/Violentmonkey-compatible userscript manager for Safari. |
+| **[MuffinStore](https://github.com/mineek/MuffinStore)** | App Downgrader | TrollStore / Jailbreak | [mineek/MuffinStore](https://github.com/mineek/MuffinStore) | Downgrade App Store apps cleanly to older builds directly on-device. |
 | **[Mlem](https://github.com/mlemgroup/mlem)** | Social (Lemmy) | App Store / Sideload | [mlemgroup/mlem](https://github.com/mlemgroup/mlem) | Polished native SwiftUI Lemmy client inspired by Apollo. |
 | **[Winston](https://github.com/lo-cafe/winston)** | Social (Reddit) | Sideload (BYO API key) | [lo-cafe/winston](https://github.com/lo-cafe/winston) | Open-source native SwiftUI Reddit client using your own Reddit API key. |
 
@@ -56,15 +64,17 @@ A complete directory of open-source sideloadable applications, high-performance 
 
 Power users avoid untrusted random pre-built IPAs from shady sites by compiling or injecting open-source tweaks directly into their own clean IPAs:
 
-### Active Open-Source Enhancers
+### Active Open-Source Enhancers & Client Mods
 
 | Project | Target App | Status (Dec 2026) | Official Repo | Highlights |
 |---|---|---|---|---|
 | **[YTLite (YouTube Plus)](https://github.com/dayanch96/YTLite)** | YouTube | **Active** | [dayanch96/YTLite](https://github.com/dayanch96/YTLite) | 100+ YouTube tweaks (SponsorBlock, PiP, ad-blocking, background play, UI polish). |
 | **[uYouEnhanced](https://github.com/arichornlover/uYouEnhanced)** | YouTube | **Active** | [arichornlover/uYouEnhanced](https://github.com/arichornlover/uYouEnhanced) | Sideload-focused continuation of uYou+ with GitHub Actions DIY build workflow. |
 | **[BHTwitter](https://github.com/BandarHL/BHTwitter)** | X (Twitter) | **Active** | [BandarHL/BHTwitter](https://github.com/BandarHL/BHTwitter) | Media downloads, ad removal, confirmation prompts, custom tabs (`./build.sh --sideloaded`). |
+| **[BHInstagram](https://github.com/BandarHL/BHInstagram)** | Instagram | **Active** | [BandarHL/BHInstagram](https://github.com/BandarHL/BHInstagram) | Open-source Instagram tweak adding media saving, ad hiding, and confirmation prompts. |
 | **[Apollo (ImprovedCustomApi)](https://github.com/Balackburn/Apollo)** | Apollo for Reddit | **Active** | [Balackburn/Apollo](https://github.com/Balackburn/Apollo) | Keeps Apollo alive using your personal Reddit API key + official AltStore JSON source. |
 | **[Watusi 3](https://github.com/FouadRaheb/Watusi-for-WhatsApp)** | WhatsApp | **Active** | [FouadRaheb/Watusi-for-WhatsApp](https://github.com/FouadRaheb/Watusi-for-WhatsApp) | Full WhatsApp privacy, scheduling, and customization suite (jailbroken & sideloaded builds). |
+| **[Revenge](https://github.com/revenge-mod/revenge-bundle)** | Discord Mobile | **Active** | [revenge-mod/revenge-bundle](https://github.com/revenge-mod/revenge-bundle) | Modern open-source Discord mobile client mod (plugins & themes; active successor to archived [Bunny](https://github.com/bunny-mod/Bunny) & [Enmity](https://github.com/enmity-mod/enmity)). |
 | **[YTLitePlus](https://github.com/YTLitePlus/YTLitePlus)** | YouTube | **Deprecated (2026)** | [YTLitePlus/YTLitePlus](https://github.com/YTLitePlus/YTLitePlus) | Archived — use `uYouEnhanced` or upstream `YTLite` instead. |
 | **[EeveeSpotifyReborn](https://github.com/whoeevee/EeveeSpotifyReborn)** | Spotify | **Archived (Dec 2025)** | [whoeevee/EeveeSpotifyReborn](https://github.com/whoeevee/EeveeSpotifyReborn) | Historical open-source Spotify tweak patcher repository. |
 
