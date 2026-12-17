@@ -127,7 +127,7 @@ Want **unlimited apps, 1-year validity, Push Notifications, and zero 7-day refre
 - **[KSign](https://github.com/Nyasami/Ksign)** — Open-source cleaner alternative to ESign with modern signing options.
 - **Certificate Sources — Honest Tradeoffs:**
   - **Official Apple Developer Account (\$99/year):** Zero revoke risk, 100 devices, official TestFlight/Xcode/Push/CarPlay entitlements. Best long-term peace of mind.
-  - **Third-Party UDID Signing Services (\$7–\$20/year — e.g., Signulous, Kravasign, DxSign, AppTesters):** Registers your device UDID on a shared developer/enterprise pool. Much cheaper, **but Apple periodically revokes shared certs**, causing sudden app lockouts and 14–30 day Apple cooldown blacklists.
+  - **Third-Party UDID Signing Services (\$7–\$30/year — e.g., Signulous, Kravasign, DxSign, AppTesters, IPAFuse):** Registers your device UDID on a shared developer/enterprise pool. Much cheaper, **but Apple periodically revokes shared certs**, causing sudden app lockouts and 14–30 day Apple cooldown blacklists.
   - **Free Enterprise Cert + Anti-Revoke DNS (ESign / Scarlet method):** Blocks Apple OCSP servers (`ocsp.apple.com`, `ocsp2.apple.com`, `ppq.apple.com`, `certs.apple.com`) via a custom DNS profile so revoked enterprise certs keep launching. **Major caveats:** One brief leak (VPN toggle, captive Wi-Fi, reboot before DNS loads) triggers an instant Apple device blacklist requiring a full erase/restore to clear; avoid closed-source ESign when open-source **Feather** is available.
 
 ---
